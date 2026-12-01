@@ -32,6 +32,11 @@ what we measure in one phase decides what we do in the next.
   Likely fix: keep both on GPU, load the chat model first, and raise `keep_alive` so neither unloads.
 - Labels: two separate fields, used for both corpus metadata and mistake classification.
   `phase`: opening / middlegame / endgame / any. `category`: tactics / strategy / theory.
+  - tactics: a forcing sequence (checks, captures, threats) calculated to a concrete result:
+    material, mate, or a forced draw for the losing side.
+  - strategy: judging a position and making long-term plans without exact calculation.
+  - theory: known lines and positions you learn rather than work out at the board.
+  - One label per article: the main topic wins, even when an article touches others.
 
 ---
 
@@ -39,7 +44,7 @@ what we measure in one phase decides what we do in the next.
 
 - [x] 0.1 Repo hygiene: `.gitignore`, project description (first commit still to make)
 - [x] 0.2 Package layout: `src/chess_coach/`, build system
-- [ ] 0.3 Ollama models pulled and running on the GPU (chat model done; `nomic-embed-text` still to pull)
+- [x] 0.3 Ollama models pulled and running on the GPU (chat model, `qwen3-embedding:0.6b`, `nomic-embed-text`)
 - [x] 0.4 Dependencies: `langchain`, `langchain-ollama`, `pytest` (dev)
 - [x] 0.5 `config.py`: model names, Ollama URL, context length, thinking flag in one place,
       plus `.env.example`
@@ -71,10 +76,10 @@ what we measure in one phase decides what we do in the next.
 Skewer, Italian Game, Sicilian Defence, Opposition, Lucena position, Pawn structure). Small
 enough that you can read the chunks yourself and judge retrieval by eye.
 
-- [ ] 1.1 **Pick the articles.** Write the list in a small file with two labels for each:
+- [x] 1.1 **Pick the articles.** Write the list in a small file with two labels for each:
       `phase` (opening / middlegame / endgame / any) and `category` (tactics / strategy / theory).
       Check every phase and category has a few articles. *Learn:* corpus design is a decision, not
-      a download.
+      a download. (Done: `corpus/wikipedia.csv`, 28 articles, UTF-8.)
 - [ ] 1.2 **Fetch → `data/raw/`.** Download each article through the Wikipedia API and save it
       untouched, plus the URL and date. Start `SOURCES.md`. *Learn:* why raw data is never
       edited (you can always re-clean, never re-guess); what CC BY-SA attribution requires.

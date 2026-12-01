@@ -43,6 +43,12 @@ Details live in [experiments.md](experiments.md) (measurements) and
 | Some phrasings recur across runs | "valuable pieces" in all three fork answers | Look for patterns across the log, not only single errors |
 | The same question gives different answers | Wording and quality changed between runs | Evaluate on many questions, never on one |
 
+## Corpus and files
+
+| Finding | Evidence | Decision |
+|---|---|---|
+| Python's default file encoding here is `cp1252`, not UTF-8 | `open()` without `encoding=` reads `Grünfeld` as `GrÃ¼nfeld` | Always pass `encoding="utf-8"` when reading or writing text |
+
 ## To test later
 
 - **Concepts in sentences vs moves.** Hypothesis: a general embedding model groups

@@ -1,0 +1,29 @@
+title,phase,category
+Chess tactic,any,tactics
+Fork (chess),any,tactics
+Pin (chess),any,tactics
+Skewer (chess),any,tactics
+Discovered attack,any,tactics
+Zwischenzug,middlegame,tactics
+Sacrifice (chess),middlegame,tactics
+Back-rank checkmate,middlegame,tactics
+Scholar's mate,opening,tactics
+Stalemate,endgame,tactics
+Chess strategy,any,strategy
+Passed pawn,any,strategy
+Castling,opening,strategy
+Chess opening,opening,strategy
+Pawn structure,middlegame,strategy
+Isolated pawn,middlegame,strategy
+Outpost (chess),middlegame,strategy
+Open file,middlegame,strategy
+Italian Game,opening,theory
+Scotch Game,opening,theory
+Sicilian Defence,opening,theory
+Queen's Gambit,opening,theory
+King's Indian Defence,opening,theory
+Grünfeld Defence,opening,theory
+Opposition (chess),endgame,theory
+Lucena position,endgame,theory
+Philidor position,endgame,theory
+Zugzwang,endgame,theory
