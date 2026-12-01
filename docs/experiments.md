@@ -10,7 +10,8 @@ pawn move, and `Bxc4` (bishop takes) is a different move from `bxc4` (b-pawn tak
 Does each embedding model keep that difference?
 
 **Setup.** `scripts/casing_test.py` embeds each pair with `embed_documents` and scores it
-with cosine similarity. No query/document prefixes. Scores are identical across runs.
+with cosine similarity. No query/document prefixes. Scores repeat exactly within a
+session; across sessions they can differ in the third decimal (e.g. 0.863 vs 0.864).
 Control pairs give a scale: scores are only comparable within one model's column.
 
 | Pair | qwen3-embedding:0.6b | nomic-embed-text |

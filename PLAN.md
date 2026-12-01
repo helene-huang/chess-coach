@@ -19,7 +19,7 @@ what we measure in one phase decides what we do in the next.
 
 - Package layout: `src/chess_coach/`.
 - `data/` and the Chroma index are not committed; fetch scripts and `SOURCES.md` are.
-- Code licence: MIT.
+- Code licence: MIT (`LICENSE`, added in 0.9).
 - pytest from Phase 0.
 - LLM thinking mode: off in Phases 0-1, compared in Phase 2.
 - Chat model: `qwen3.5:9b` (100% GPU at 4096 context, about 5.6 GB). Fallback `qwen3:8b`.
@@ -52,7 +52,8 @@ what we measure in one phase decides what we do in the next.
       `tests/test_similarity.py`, `scripts/hello_embed.py`)
 - [x] 0.8 Casing test ("Bb5" vs "bb5") on both embedding models, results in `docs/experiments.md`
       (nomic-embed-text ignores case; qwen3-embedding keeps it, weakly)
-- [ ] 0.9 README section, commit, explain each step back
+- [ ] 0.9 README, commit, explain each step back (README written; clean-clone test passed:
+      `uv sync`, 5 tests, all scripts run with no `.env`)
 
 **Done when:** both scripts run from a clean clone with `uv sync`, and the casing results are written down.
 
@@ -236,7 +237,7 @@ can show a run where the validator caught and fixed a hallucination.
 - [ ] 5.2 **Tests.** Cleaning, chunking, metrics, tools, validator. Nothing that needs a model
       to be running. *Learn:* what is worth testing in an LLM app and what is covered by evals instead.
 - [ ] 5.3 **README.** What it is, architecture diagram, the eval table, how to run, limitations.
-- [ ] 5.4 **Licences.** `LICENSE` (MIT), `SOURCES.md` complete and checked.
+- [ ] 5.4 **Licences.** `SOURCES.md` complete and checked; `LICENSE` (MIT) already in place.
 - [ ] 5.5 **Clean-clone test.** Follow your own README on a fresh clone.
 - [ ] 5.6 **Demo.** Short recording or GIF, plus a two-minute spoken walkthrough you practise.
 - [ ] 5.7 **Interview notes.** One page: the three decisions you would defend, the three
