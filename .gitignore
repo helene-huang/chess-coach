@@ -14,3 +14,6 @@ data/
 
 # Local Claude Code settings (personal, not shared)
 .claude/settings.local.json
+
+# Private study notes: kept on this laptop only, never committed
+notes/

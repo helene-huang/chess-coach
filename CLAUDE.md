@@ -18,6 +18,9 @@ update the checkboxes when a step is finished.
 - The owner knows basic git and uv; no need to explain those.
 - The owner makes the commits.
 - Do not start the next phase until the current one works and is understood.
+- When a step introduces a new concept, add it to `notes/concepts.md` (private, git-ignored).
+  When a run or measurement teaches something, add it to `docs/findings.md` with the
+  decision it led to.
 
 ## Stack rules
 
