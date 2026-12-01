@@ -50,7 +50,8 @@ what we measure in one phase decides what we do in the next.
       per answer (correct / partly wrong / mostly wrong / wrong)
 - [x] 0.7 First embedding call and cosine similarity (`get_embeddings`, `similarity.py`,
       `tests/test_similarity.py`, `scripts/hello_embed.py`)
-- [ ] 0.8 Casing test ("Bb5" vs "bb5") on both embedding models, results in `docs/experiments.md`
+- [x] 0.8 Casing test ("Bb5" vs "bb5") on both embedding models, results in `docs/experiments.md`
+      (nomic-embed-text ignores case; qwen3-embedding keeps it, weakly)
 - [ ] 0.9 README section, commit, explain each step back
 
 **Done when:** both scripts run from a clean clone with `uv sync`, and the casing results are written down.

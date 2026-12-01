@@ -20,6 +20,9 @@ CHAT_MODEL = os.getenv("CHAT_MODEL", "qwen3.5:9b")
 # Embedding model that turns text into vectors.
 EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "qwen3-embedding:0.6b")
 
+# Second embedding model, used only in experiments that compare the two.
+COMPARISON_EMBEDDING_MODEL = os.getenv("COMPARISON_EMBEDDING_MODEL", "nomic-embed-text")
+
 # Address of the local Ollama server.
 OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
 
