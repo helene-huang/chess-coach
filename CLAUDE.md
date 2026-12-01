@@ -5,7 +5,8 @@ the owner's games. It is a learning project and interview portfolio piece. The o
 able to explain every line, so understanding matters more than speed.
 
 Current phase and step status are in [PLAN.md](PLAN.md). Read it before starting work and
-update the checkboxes when a step is finished.
+update the checkboxes when a step is finished. Read [docs/findings.md](docs/findings.md) too:
+it holds measured facts (GPU limits, model behaviour) that later steps depend on.
 
 ## How to work here
 
