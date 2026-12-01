@@ -39,3 +39,13 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 # Where scripts/chat.py appends conversations for review.
 LLM_LOG_PATH = PROJECT_ROOT / "docs" / "llm-log.md"
+
+# The Wikipedia articles chosen for the corpus, with their labels (committed).
+WIKIPEDIA_LIST_PATH = PROJECT_ROOT / "corpus" / "wikipedia.csv"
+
+# Wikipedia refuses scripts whose User-Agent has no contact (a URL or email).
+# It is personal, so it has no default: set it in .env.
+WIKIPEDIA_CONTACT = os.getenv("WIKIPEDIA_CONTACT", "")
+
+# Downloaded articles, saved exactly as received and never edited (git-ignored).
+RAW_WIKIPEDIA_DIR = PROJECT_ROOT / "data" / "raw" / "wikipedia"

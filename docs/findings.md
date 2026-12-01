@@ -48,6 +48,7 @@ Details live in [experiments.md](experiments.md) (measurements) and
 | Finding | Evidence | Decision |
 |---|---|---|
 | Python's default file encoding here is `cp1252`, not UTF-8 | `open()` without `encoding=` reads `Grünfeld` as `GrÃ¼nfeld` | Always pass `encoding="utf-8"` when reading or writing text |
+| Wikipedia's API refuses a User-Agent with no contact | `chess-coach-learning-script/0.1`: 403 "respect our robot policy"; same name plus a contact URL in brackets: 200 | Contact comes from `WIKIPEDIA_CONTACT` in `.env`, never hard-coded in the public repo |
 
 ## To test later
 

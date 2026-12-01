@@ -80,7 +80,7 @@ enough that you can read the chunks yourself and judge retrieval by eye.
       `phase` (opening / middlegame / endgame / any) and `category` (tactics / strategy / theory).
       Check every phase and category has a few articles. *Learn:* corpus design is a decision, not
       a download. (Done: `corpus/wikipedia.csv`, 28 articles, UTF-8.)
-- [ ] 1.2 **Fetch → `data/raw/`.** Download each article through the Wikipedia API and save it
+- [x] 1.2 **Fetch → `data/raw/`.** Download each article through the Wikipedia API and save it
       untouched, plus the URL and date. Start `SOURCES.md`. *Learn:* why raw data is never
       edited (you can always re-clean, never re-guess); what CC BY-SA attribution requires.
 - [ ] 1.3 **Clean → `data/processed/`.** Turn each article into markdown with a metadata
