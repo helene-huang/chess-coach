@@ -42,8 +42,17 @@ roadmap.
    ollama pull nomic-embed-text    # optional, used only for comparisons
    ```
 
-3. Optional: copy `.env.example` to `.env` and uncomment any setting to change it.
-   The defaults work without a `.env` file.
+3. Copy `.env.example` to `.env`. Set `WIKIPEDIA_CONTACT` (a URL or email address,
+   required by Wikipedia's API); every other setting is optional.
+
+## Build the knowledge base
+
+Run in this order, from the project root. Each step reads the output of the one before.
+
+| Step | Command | Reads | Writes | Re-run when |
+|---|---|---|---|---|
+| 1. Fetch | `uv run python scripts/fetch_corpus.py` | [`corpus/wikipedia.csv`](corpus/wikipedia.csv) | `data/raw/` | Articles are added to the list (saved files are never overwritten) |
+| 2. Clean | `uv run python scripts/clean_corpus.py` | `data/raw/` | `data/processed/` | The cleaning code changes (all files are rebuilt) |
 
 ## Usage
 
@@ -70,6 +79,7 @@ and can be overridden in `.env` or as environment variables.
 | `OLLAMA_BASE_URL` | `http://localhost:11434` | Address of the Ollama server |
 | `NUM_CTX` | `8192` | Context window in tokens (prompt, reasoning and answer) |
 | `THINKING` | `false` | Whether the chat model reasons before answering |
+| `WIKIPEDIA_CONTACT` | none (required to fetch) | Contact sent to Wikipedia's API with each request |
 
 ## Troubleshooting
 
@@ -82,6 +92,6 @@ and can be overridden in `.env` or as environment variables.
 ## License
 
 The code is released under the MIT License (see [`LICENSE`](LICENSE)). The knowledge
-base will be built only from openly licensed sources (CC BY-SA, CC0 and public domain).
+base is built only from openly licensed sources (CC BY-SA, CC0 and public domain).
 Source texts are downloaded by the pipeline rather than stored in this repository, and
-each source will be credited in `SOURCES.md`.
+each source is credited in [`SOURCES.md`](SOURCES.md).

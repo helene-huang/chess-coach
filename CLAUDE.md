@@ -19,6 +19,8 @@ it holds measured facts (GPU limits, model behaviour) that later steps depend on
 - The owner knows basic git and uv; no need to explain those.
 - The owner makes the commits.
 - Do not start the next phase until the current one works and is understood.
+- When a step adds a script to run or a setting, update `README.md` in the same step
+  (run order in "Build the knowledge base", commands in "Usage", settings in "Configuration").
 - When a step introduces a new concept, add it to `notes/concepts.md` (private, git-ignored).
   When a run or measurement teaches something, add it to `docs/findings.md` with the
   decision it led to.
