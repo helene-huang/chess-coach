@@ -83,7 +83,7 @@ enough that you can read the chunks yourself and judge retrieval by eye.
 - [x] 1.2 **Fetch → `data/raw/`.** Download each article through the Wikipedia API and save it
       untouched, plus the URL and date. Start `SOURCES.md`. *Learn:* why raw data is never
       edited (you can always re-clean, never re-guess); what CC BY-SA attribution requires.
-- [ ] 1.3 **Clean → `data/processed/`.** Turn each article into markdown with a metadata
+- [x] 1.3 **Clean → `data/processed/`.** Turn each article into markdown with a metadata
       header (source, url, license, phase, category, notation). Drop references, navigation boxes,
       "See also". *Learn:* most RAG quality problems start here; what metadata is for.
 - [ ] 1.4 **Chunk.** Split the markdown into pieces, by heading first, then by size with a

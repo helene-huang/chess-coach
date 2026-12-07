@@ -49,3 +49,6 @@ WIKIPEDIA_CONTACT = os.getenv("WIKIPEDIA_CONTACT", "")
 
 # Downloaded articles, saved exactly as received and never edited (git-ignored).
 RAW_WIKIPEDIA_DIR = PROJECT_ROOT / "data" / "raw" / "wikipedia"
+
+# Cleaned articles as markdown with a metadata header. Rebuilt from raw on every run.
+PROCESSED_WIKIPEDIA_DIR = PROJECT_ROOT / "data" / "processed" / "wikipedia"

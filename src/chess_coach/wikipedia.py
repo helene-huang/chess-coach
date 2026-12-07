@@ -11,6 +11,14 @@ from chess_coach import config
 API_URL = "https://en.wikipedia.org/w/api.php"
 
 
+def slug(title: str) -> str:
+    """Return the title as Wikipedia writes it in URLs: "Fork (chess)" -> "Fork_(chess)".
+
+    Also used as the file name, so fetching and cleaning find the same files.
+    """
+    return title.replace(" ", "_")
+
+
 def user_agent() -> str:
     """Return the User-Agent header: who is calling, and how to reach them.
 

@@ -12,7 +12,7 @@ import time
 from datetime import datetime, timezone
 
 from chess_coach import config
-from chess_coach.wikipedia import fetch_article
+from chess_coach.wikipedia import fetch_article, slug
 
 LICENSE = "CC BY-SA 4.0"
 
@@ -23,9 +23,7 @@ with open(config.WIKIPEDIA_LIST_PATH, encoding="utf-8", newline="") as f:
 
 for article in articles:
     title = article["title"]
-    # "Fork (chess)" -> "Fork_(chess)", the same form as in Wikipedia URLs.
-    slug = title.replace(" ", "_")
-    path = config.RAW_WIKIPEDIA_DIR / f"{slug}.json"
+    path = config.RAW_WIKIPEDIA_DIR / f"{slug(title)}.json"
 
     if path.exists():
         print(f"skip   {title} (already saved)")
@@ -33,7 +31,7 @@ for article in articles:
 
     record = {
         "title": title,
-        "url": f"https://en.wikipedia.org/wiki/{slug}",
+        "url": f"https://en.wikipedia.org/wiki/{slug(title)}",
         "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "license": LICENSE,
         "response": fetch_article(title),  # untouched API answer

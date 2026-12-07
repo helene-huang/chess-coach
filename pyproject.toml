@@ -9,6 +9,7 @@ dependencies = [
     "langchain>=1.5.0",
     "langchain-ollama>=1.1.0",
     "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.3",
 ]
 
 # Tells uv how to install our own code (src/chess_coach) into the virtual

@@ -48,6 +48,8 @@ Details live in [experiments.md](experiments.md) (measurements) and
 | Finding | Evidence | Decision |
 |---|---|---|
 | Python's default file encoding here is `cp1252`, not UTF-8 | `open()` without `encoding=` reads `Grünfeld` as `GrÃ¼nfeld` | Always pass `encoding="utf-8"` when reading or writing text |
+| Plain-text extracts end in back matter with no teaching value | Survey of 28 articles: References 26, See also 21, Further reading 19, External links 15, Notes 9; contents are title lists and book citations | Drop these sections in cleaning (1.3) |
+| Board diagrams are lost in plain text | Game examples read "After" + blank lines + a lone move such as `33... Nf2+` | Accepted for Phase 1; positions go to python-chess from Phase 3 |
 | Wikipedia's API refuses a User-Agent with no contact | `chess-coach-learning-script/0.1`: 403 "respect our robot policy"; same name plus a contact URL in brackets: 200 | Contact comes from `WIKIPEDIA_CONTACT` in `.env`, never hard-coded in the public repo |
 
 ## To test later
