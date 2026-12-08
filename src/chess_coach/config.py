@@ -33,6 +33,14 @@ NUM_CTX = int(os.getenv("NUM_CTX", "8192"))
 # Whether the chat model thinks before answering. Off for Phases 0-1.
 THINKING = os.getenv("THINKING", "false").lower() == "true"
 
+# Longest chunk, in characters, before the heading line is added. About 350-450
+# tokens: five chunks fit the RAG prompt budget. Tuned in Phase 2 (2.6a).
+CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", "1500"))
+
+# Characters repeated from the end of one chunk at the start of the next, when a
+# section is too long and has to be cut. About 10% of CHUNK_SIZE.
+CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "150"))
+
 # Project folder, found from this file's location (src/chess_coach/config.py),
 # so paths work no matter which folder a script is run from.
 PROJECT_ROOT = Path(__file__).resolve().parents[2]

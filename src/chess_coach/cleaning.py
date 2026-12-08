@@ -52,7 +52,9 @@ def convert_headings(text: str) -> str:
 def tidy_whitespace(text: str) -> str:
     """Strip spaces at both ends of each line and collapse runs of blank lines.
 
-    One blank line is kept between paragraphs: chunking (step 1.4) relies on it.
+    Existing blank lines are kept (one per run), none are added. Wikipedia's plain
+    text mostly separates paragraphs with a single newline; a blank line inside a
+    section often sits where a diagram was (e.g. "After" + blank line + a move).
     """
     lines = [line.strip() for line in text.splitlines()]
     text = "\n".join(lines)

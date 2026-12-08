@@ -53,6 +53,7 @@ Run in this order, from the project root. Each step reads the output of the one 
 |---|---|---|---|---|
 | 1. Fetch | `uv run python scripts/fetch_corpus.py` | [`corpus/wikipedia.csv`](corpus/wikipedia.csv) | `data/raw/` | Articles are added to the list (saved files are never overwritten) |
 | 2. Clean | `uv run python scripts/clean_corpus.py` | `data/raw/` | `data/processed/` | The cleaning code changes (all files are rebuilt) |
+| 3. Chunk (inspect) | `uv run python scripts/chunk_corpus.py ["Article title" ...]` | `data/processed/` | Nothing: prints chunk counts, sizes and the chunks of a few articles | You want to read the chunks, e.g. after changing `CHUNK_SIZE` |
 
 ## Usage
 
@@ -79,6 +80,8 @@ and can be overridden in `.env` or as environment variables.
 | `OLLAMA_BASE_URL` | `http://localhost:11434` | Address of the Ollama server |
 | `NUM_CTX` | `8192` | Context window in tokens (prompt, reasoning and answer) |
 | `THINKING` | `false` | Whether the chat model reasons before answering |
+| `CHUNK_SIZE` | `1500` | Longest chunk in characters, before its heading line is added |
+| `CHUNK_OVERLAP` | `150` | Characters repeated between the pieces of a section that had to be cut |
 | `WIKIPEDIA_CONTACT` | none (required to fetch) | Contact sent to Wikipedia's API with each request |
 
 ## Troubleshooting

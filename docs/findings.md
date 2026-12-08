@@ -52,7 +52,22 @@ Details live in [experiments.md](experiments.md) (measurements) and
 | Board diagrams are lost in plain text | Game examples read "After" + blank lines + a lone move such as `33... Nf2+` | Accepted for Phase 1; positions go to python-chess from Phase 3 |
 | Game analysis refers to a position the text no longer contains | *Back-rank checkmate*: "In this position, Black's rook on c8..." then `18. Qg4! Qb5` with commentary per move; 19 of 28 cleaned articles mention a diagram | Risk: chunks the model cannot check, inviting invented positions; chunking may also separate the moves from the game they belong to. Measure with notation questions in 2.1; options later: drop game-example sections, or rebuild the position (FEN) from the diagram data in the wikitext |
 | Opening articles nest headings up to five levels | `##### Other lines` in 3 articles, `#### Other lines` in 2; some of these sections are only a few lines | Check chunk sizes in 1.4: splitting by heading alone may give tiny chunks |
+| Paragraphs are mostly separated by a single newline | Processed files: 1,201 single newlines between text lines vs 249 blank lines (not before headings); 11 newlines fall mid-sentence | Size splitting cuts at `\n`, i.e. between paragraphs; `tidy_whitespace` docstring corrected |
 | Wikipedia's API refuses a User-Agent with no contact | `chess-coach-learning-script/0.1`: 403 "respect our robot policy"; same name plus a contact URL in brackets: 200 | Contact comes from `WIKIPEDIA_CONTACT` in `.env`, never hard-coded in the public repo |
+
+## Chunking (1.4, size 1500, overlap 150, split at levels 1-3)
+
+| Finding | Evidence | Decision |
+|---|---|---|
+| Splitting at every heading level gives many tiny sections | All levels: 358 sections, 39 under 200 chars (some empty). Levels 1-3: 304 sections, 27 under 200 | Split at `#`/`##`/`###`; deeper headings stay as text in their parent |
+| Tiny chunks remain where level-3 sections are short | 394 chunks, 18 under 200 chars; *Grünfeld Defence* has five in a row (13-118 chars), e.g. "Other lines: 7...c6 7...b6" | Kept for now; a minimum size (merge into a neighbour) is a 2.6a option |
+| Without the heading path, a cut piece loses its subject | 65 sections were cut by size into 100 continuation chunks; each now starts with e.g. `Back-rank checkmate > Examples > Adams vs. Torre Repetto` | Heading path is the first line of every chunk (it is embedded) |
+| Overlap is applied in whole pieces only | Of 100 continuation chunks, 62 have no overlap (paragraph longer than 150 chars), 38 have 9-149 chars (short lines such as moves) | Accepted: a cut between paragraphs loses little; sentence-level cuts are a 2.6a option |
+| Game analysis is cut mid-game | *Adams vs. Torre Repetto*: chunk 6 ends at `22... Qb5`, chunk 7 starts at `21... Qxa4` and finishes the game; the heading names the game, but no chunk has the position | Observed only, as planned; measure with notation questions in 2.1 |
+| Some move lists lost their moves entirely | *Grünfeld Defence > History*: "in May 1855:" then "and White mates in three"; the game was in a diagram template | Cleaning loss, not chunking; same Phase 3 options as the diagram finding above |
+| The header splitter rewrites blank lines | A blank line inside a section becomes `"  \n"` (markdown line break); 129 chunks contain one; empty sections give no chunk | Harmless for embedding; no change |
+| Opening articles are half the chunks | 198 of 394 chunks are `phase: opening` (9 of 28 articles); *Sicilian Defence* alone is 49 | Opening chunks compete with each other in retrieval; watch in 1.6 and balance the eval set in 2.1 |
+| Notation-dense chunks | ECO code lists (*Grünfeld* chunk 20: 1,306 chars of move sequences) cost more tokens per character than prose | Measure chars per token in 1.5, when the embedding model reports token counts |
 
 ## To test later
 

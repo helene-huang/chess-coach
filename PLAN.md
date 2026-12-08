@@ -86,9 +86,11 @@ enough that you can read the chunks yourself and judge retrieval by eye.
 - [x] 1.3 **Clean → `data/processed/`.** Turn each article into markdown with a metadata
       header (source, url, license, phase, category, notation). Drop references, navigation boxes,
       "See also". *Learn:* most RAG quality problems start here; what metadata is for.
-- [ ] 1.4 **Chunk.** Split the markdown into pieces, by heading first, then by size with a
+- [x] 1.4 **Chunk.** Split the markdown into pieces, by heading first, then by size with a
       small overlap. Print some chunks and read them. *Learn:* why we chunk at all (embedding
       and context limits, precision), size vs overlap trade-off, why a chunk must make sense alone.
+      (Done: `chunking.py`, `scripts/chunk_corpus.py`; levels 1-3, 1,500/150 characters,
+      heading path on every chunk; 394 chunks.)
 - [ ] 1.5 **Embed + store in Chroma.** One command that rebuilds the index from
       `data/processed/`. *Learn:* what a vector store does, what is stored (vector + text +
       metadata), why the index is disposable and the processed files are not.
